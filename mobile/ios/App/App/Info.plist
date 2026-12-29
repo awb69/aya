@@ -67,7 +67,6 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>fr</string>
-		<string>ar</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
