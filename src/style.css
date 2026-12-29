@@ -183,3 +183,10 @@ dialog{border:0;border-radius:10px;background:var(--card);color:var(--ink);paddi
 @media(max-width:1120px){.sel .lg{display:none}.sel .ct{display:inline}}
 @media(max-width:800px){.sel:not([hidden]){display:grid;grid-template-columns:repeat(5,auto);gap:0 2px;width:calc(100vw - 16px);max-width:560px;padding:4px 6px 6px;overflow:visible}.sel:has(.go){grid-template-columns:repeat(6,auto)!important}.sel b{order:-2;grid-column:1/-2;padding:0 8px}.sel [data-do=sel-x]{order:-1;justify-self:end;min-height:44px}.sel button:not([data-do=sel-x]){flex-direction:column;gap:3px;min-width:44px;min-height:52px;padding:0 1px;font-size:.8rem;line-height:1.1;overflow:hidden}.sel .go{margin:0}.sel button span:not(.lg){display:inline!important}}
 @media(max-width:350px){.sel button:not([data-do=sel-x]){font-size:.7rem;letter-spacing:-.01em}}
+/* ---------- Application Android et iOS : encoche, barres du téléphone, bouton retour ---------- */
+.rap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.rap .btn{margin:0!important}.rap input{min-height:46px;margin-left:8px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.app{--st:env(safe-area-inset-top,0px)}.app body{padding:var(--st) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);-webkit-text-size-adjust:100%;overscroll-behavior-y:none}.app body::before{content:"";position:fixed;z-index:60;inset:0 0 auto;height:var(--st);background:#0b0b0b}
+.app .rb{top:var(--st)}@media(min-width:861px){.app body:not([data-p=lire]) .top{top:var(--st)}}.app .pop{top:calc(62px + var(--st))}.app .toc-on .toc{padding-top:calc(14px + var(--st))}.app .brand small{display:none}.ret{flex:none;margin:0 -10px 0 -12px}
+.app a,.app button,.app .cv{-webkit-touch-callout:none}.app .top a,.app button,.app .bas{-webkit-user-select:none;user-select:none}
+@media(min-width:1101px){.app .toc{top:calc(58px + var(--st));height:calc(100vh - 58px - var(--st))}}
+

@@ -1,7 +1,9 @@
 import { esc, bare, norm, hi, arNum, frNum, pl, units, unitText, dayKey, addDays } from './core.js';
 import { DISC, LEVEL } from './meta.js';
 import * as V from './views.js';
+import Tel from 'natif';
 /* global __ART__ */
+// ART : adresses en « # » (version Claude et application). Tel : fonctions du téléphone, null ailleurs.
 const ART = __ART__, me = document.currentScript, ROOT = new URL(ART ? './' : '../', me.src).href, DATA = ROOT + 'data/';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const H = (p, u) => ART ? '#' + (p ? p.replace('/', '-') : 'accueil') + (u ? '-v' + u : '') : ROOT + (p ? p + '/' : '') + (u ? '#v' + u : '');
@@ -9,7 +11,7 @@ const H = (p, u) => ART ? '#' + (p ? p.replace('/', '-') : 'accueil') + (u ? '-v
 const KEY = 'khizana', EMPTY = () => ({ v: 1, t: 0, fav: {}, read: {}, marks: {}, notes: {}, decks: {}, days: {}, quiz: {}, pref: {}, gone: {} });
 const mem = { get() { try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null } }, set(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); return true } catch { return false } } };
 let st = Object.assign(EMPTY(), mem.get() || {}), cloud = null, tm = 0;
-function save(quiet) { st.t = Date.now(); mem.set(st); if (cloud) { clearTimeout(tm); tm = setTimeout(push, 1500); } }
+function save(quiet) { st.t = Date.now(); mem.set(st); if (Tel) { Tel.ecrire(st); rappels(); } if (cloud) { clearTimeout(tm); tm = setTimeout(push, 1500); } }
 let busy = false, again = false;
 async function push() { if (busy) { again = true; return; } busy = true; try { await cloud.set(JSON.parse(JSON.stringify(st))); } catch (e) { note('L’enregistrement en ligne a échoué. Votre progression reste sur cet appareil.'); } busy = false; if (again) { again = false; push(); } }
 // Fusion de deux progressions : l'entrée la plus récente l'emporte, les suppressions sont mémorisées dans « gone »
@@ -24,7 +26,7 @@ function merge(a, b) {
 const drop = k => { st.gone[k] = Date.now(); };
 const day = (k, n = 1) => { const d = st.days[dayKey()] ||= {}; d[k] = (d[k] || 0) + n; };
 let C, x, dl = null, mcp = null;
-const PAS = 40; let shown = PAS; const setx = () => { x = V.mk(C, H, st, ART); x.n = shown; };
+const PAS = 40; let shown = PAS; const setx = () => { x = V.mk(C, H, st, ART && !Tel); x.app = !!Tel; x.n = shown; };
 async function online() {
   if (!ART || !window.claude?.use) return;
   claude.use('sample').then(s => ask = s, () => ask = null).then(() => { if (!ask && RD?.sel) select(RD.sel); });
@@ -107,7 +109,7 @@ const POS = (() => { try { return JSON.parse(sessionStorage.khizanaPos) || {}; }
 const hold = () => { if (!back) POS[key] = { ...POS[key], y: scrollY, n: shown }; };
 try { history.scrollRestoration = 'manual'; } catch { }
 addEventListener('scroll', () => { if (key === kid()) hold(); }, { passive: true }); addEventListener('pagehide', () => { try { sessionStorage.khizanaPos = JSON.stringify(POS); } catch { } });
-function go(href, rep) { if (!rep) { hold(); POS[key].r = $$('.rl ul').map(u => u.scrollLeft); if (link?.isConnected && link.closest('main')) Object.assign(POS[key], { h: link.href, t: link.getBoundingClientRect().top }); } link = null; const k = rep ? kid() : Date.now(); history[rep ? 'replaceState' : 'pushState']({ k }, '', href); key = k; nav(); }
+function go(href, rep) { if (!rep) { hold(); POS[key].r = $$('.rl ul').map(u => u.scrollLeft); if (link?.isConnected && link.closest('main')) Object.assign(POS[key], { h: link.href, t: link.getBoundingClientRect().top }); } link = null; const k = rep ? kid() : Date.now(); history[rep ? 'replaceState' : 'pushState']({ k }, '', href); if (!rep) pas++; key = k; nav(); }
 function pop() { key = kid(); back = POS[key] || {}; nav(); }
 function land(p) { // au retour, on revient à la même hauteur et le lien suivi reprend le focus
   const b = back; if (!b || cur !== p) { back = null; return; } let e = null; const t0 = performance.now(), me = aim = {};
@@ -161,25 +163,25 @@ const DO = {
   jump(b) { $('#' + b.dataset.v).scrollIntoView({ behavior: 'smooth' }); },
   undeck(b) { const i = b.dataset.id; if (b.dataset.ok) { delete st.decks[i]; drop('decks:' + i); save(); render(); } else { b.dataset.ok = 1; b.textContent = 'Confirmer le retrait'; } },
   unmark(b) { const { id, u } = b.dataset; delete st.marks[id][u]; if (!Object.keys(st.marks[id]).length) delete st.marks[id]; drop(`marks:${id}:${u}`); save(); render(); },
-  async export() { const t = JSON.stringify(st), f = `aya-${dayKey()}.json`; if (ART) { if (!dl) return copy(t, 'Progression copiée. Collez-la dans un fichier pour la conserver.'); try { await dl.save({ filename: f, data: t }); note('Fichier proposé au téléchargement'); } catch { note('Le téléchargement a été annulé'); } return; } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.download = f; a.click(); note('Progression exportée'); },
+  async export() { const t = JSON.stringify(st), f = `aya-${dayKey()}.json`; if (Tel) { try { await Tel.exporter(f, t); } catch { copy(t, 'Progression copiée. Collez-la dans un fichier pour la conserver.'); } return; } if (ART) { if (!dl) return copy(t, 'Progression copiée. Collez-la dans un fichier pour la conserver.'); try { await dl.save({ filename: f, data: t }); note('Fichier proposé au téléchargement'); } catch { note('Le téléchargement a été annulé'); } return; } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.download = f; a.click(); note('Progression exportée'); },
   import(b) { const t = $('#imp'); if (t.hidden) { t.hidden = false; t.focus(); b.textContent = 'Importer ce contenu'; return; } try { const j = JSON.parse(t.value); if (!j || typeof j.read !== 'object') throw 0; st = merge(st, Object.assign(EMPTY(), j)); setx(); save(); render(); note('Progression importée'); } catch { note('Ce contenu n’est pas un export valide'); } },
   wipe(b) { if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Confirmer : tout effacer définitivement'; return; } const p = st.pref; st = EMPTY(); st.pref = p; setx(); save(); render(); note('Progression effacée'); },
   quiz(b) { quizRun(b.dataset.id); }, 'quiz-pick'() { const v = $('#qs').value; go(H('quiz/' + v)); },
   // lecteur
   toc(b) { const o = document.body.classList.toggle(innerWidth > 1100 ? 'toc-off' : 'toc-on'); b.setAttribute('aria-expanded', innerWidth > 1100 ? !o : o); }, goto(b) { document.body.classList.remove('toc-on'); b.dataset.u ? jump(+b.dataset.u, true) : ($('#s' + b.dataset.s) || rdAll(+b.dataset.s))?.scrollIntoView(); },
   aa(b) { tog('#aa', b); }, find(b) { if (tog('#find', b)) $('#fq').focus(); }, hide(b) { const o = document.body.classList.toggle('hid'); b.setAttribute('aria-pressed', o); $$('.txt .on').forEach(k => k.classList.remove('on')); note(o ? 'La suite est masquée. Touchez un passage pour le découvrir.' : 'Texte affiché en entier'); },
-  focus() { const o = document.body.classList.toggle('focus'); if (o) { document.documentElement.requestFullscreen?.().catch(() => 0); note('Touche Échap pour revenir'); } else if (document.fullscreenElement) document.exitFullscreen(); },
+  retour() { reculer(); }, focus() { const o = document.body.classList.toggle('focus'); if (Tel) { Tel.plein(o); if (o) note('Le bouton « Plein écran », en haut, ramène l’affichage normal'); return; } if (o) { document.documentElement.requestFullscreen?.().catch(() => 0); note('Touche Échap pour revenir'); } else if (document.fullscreenElement) document.exitFullscreen(); },
   size(b) { st.pref.size = Math.min(2, Math.max(.7, Math.round(((st.pref.size || 1) + .1 * b.dataset.v) * 10) / 10)); keep(applyPref); save(); }, font(b) { st.pref.font = b.dataset.v; keep(applyPref); save(); }, cols(b) { st.pref.cols = b.dataset.v; keep(applyPref); save(); },
   tash(b) { st.pref.tash = b.dataset.v; save(); applyPref(); const u = topUnit(); RD.draw(); jump(u); },
   'sel-copy': () => { const u = RD.U.u[RD.sel]; copy(unitText(u), 'Texte copié'); }, 'sel-ref': () => { const u = RD.U.u[RD.sel], e = x.by[RD.id]; copy(`${unitText(u)}\n${V.cite(x, e)}${u.verse ? `، البيت ${arNum(u.n)}` : ''}`, 'Texte et référence copiés'); },
-  'sel-link': () => copy(ART ? location.href.split('#')[0] + H('lire/' + RD.id, RD.sel) : H('lire/' + RD.id, RD.sel), 'Lien copié'), 'sel-mark': () => { const m = st.marks[RD.id] ||= {}, u = RD.sel; if (m[u]) { delete m[u]; drop(`marks:${RD.id}:${u}`); if (!Object.keys(m).length) delete st.marks[RD.id]; } else m[u] = { t: Date.now(), x: unitText(RD.U.u[u]).split(' ').slice(0, 8).join(' ') }; save(); $('#v' + u)?.classList.toggle('mk', !!st.marks[RD.id]?.[u]); select(u); note(st.marks[RD.id]?.[u] ? 'Marque-page posé' : 'Marque-page retiré'); },
+  'sel-link': () => Tel ? Tel.partager(x.by[RD.id].tr, `${unitText(RD.U.u[RD.sel])}\n${V.cite(x, x.by[RD.id])}`, Tel.adresse('lire/' + RD.id, RD.sel)) : copy(ART ? location.href.split('#')[0] + H('lire/' + RD.id, RD.sel) : H('lire/' + RD.id, RD.sel), 'Lien copié'), 'sel-mark': () => { const m = st.marks[RD.id] ||= {}, u = RD.sel; if (m[u]) { delete m[u]; drop(`marks:${RD.id}:${u}`); if (!Object.keys(m).length) delete st.marks[RD.id]; } else m[u] = { t: Date.now(), x: unitText(RD.U.u[u]).split(' ').slice(0, 8).join(' ') }; save(); $('#v' + u)?.classList.toggle('mk', !!st.marks[RD.id]?.[u]); select(u); note(st.marks[RD.id]?.[u] ? 'Marque-page posé' : 'Marque-page retiré'); },
   'sel-tr': () => { const u = RD.sel; if (RD.tr[u] && !RD.tr[u].w) { delete RD.tr[u]; poser(RD, u); select(u); } else traduire(u); }, 'tr-re': b => traduire(+b.dataset.u),
   'sel-learn': () => { deckOpen(RD.id, RD.sel); }, 'sel-x': () => select(0)
 };
 const tog = (s, b) => { const e = $(s), o = e.hidden; $$('.pop').forEach(p => p.hidden = true); $$('.rb [aria-expanded]').forEach(k => k.setAttribute('aria-expanded', false)); e.hidden = !o; b?.setAttribute('aria-expanded', o); return o; };
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-do]'); if (b) { if (b.tagName !== 'INPUT') ev.preventDefault(); const f = DO[b.dataset.do]; if (f) f(b, ev); return; }
-  const a = ev.target.closest('a[href]'); if (a && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && a.target !== '_blank') {
+  const a = ev.target.closest('a[href]'); if (Tel && a && /^https?:/.test(a.getAttribute('href'))) { ev.preventDefault(); Tel.ouvrir(a.href); return; } if (a && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && a.target !== '_blank') {
     const h = a.getAttribute('href'); if (a.dataset.q) gq = a.dataset.q; if (a.dataset.lf) lf = Object.fromEntries(new URLSearchParams(a.dataset.lf));
     if (a.classList.contains('n')) { ev.preventDefault(); return select(+a.closest('[data-u]').dataset.u); }
     if (h === '#contenu') { ev.preventDefault(); $('#contenu').focus(); return; }
@@ -249,6 +251,7 @@ let run = 0; async function full(q, d) {
 /* ---------- Lecteur ---------- */
 let RD = null; const strip = () => (st.pref.tash ?? '1') === '0' ? bare : null;
 async function openReader(id) {
+  if (Tel) { Tel.eveille(true); stop.push(() => { Tel.eveille(false); if (document.body.classList.contains('focus')) { document.body.classList.remove('focus'); Tel.plein(false); } }); }
   RD = null; const e = x.by[id]; if (!e?.t) return; let T; const target = unit || (st.read[id]?.u > 1 && !st.read[id].done ? st.read[id].u : 0), asked = unit;
   try { T = await getT(id); } catch { $('#body').innerHTML = '<p class="load" dir="ltr">Le texte n’a pas pu être chargé. Vérifiez la connexion, puis rechargez la page.</p>'; return; } if (cur !== 'lire/' + id) return;
   const U = V.index(T), N = U.u.length - 1, R = st.read[id] ||= { u: 1, m: 0, c: 0 }; R.c = (R.c || 0) + 1; R.t = Date.now(); save(); $('#toc ol').innerHTML = V.toc(T, U);
@@ -274,7 +277,7 @@ const keep = f => { const u = scrollY > 60 ? topUnit() : 0; f(); if (u && RD) ju
 function select(u) {
   const s = $('#sel'); if (!s || !RD) return; $$('.txt .sl').forEach(e => e.classList.remove('sl')); RD.sel = u; if (!u) { s.hidden = true; return; } const k = RD.U.u[u], m = st.marks[RD.id]?.[u]; $('#v' + u)?.classList.add('sl');
   const o = RD.tr[u], duo = (l, c) => `<span class="lg">${l}</span><span class="ct">${c}</span>`;
-  s.innerHTML = `<b>${k.verse ? 'Vers ' + k.n : 'Passage ' + u}</b>${canTr(x.by[RD.id]) ? `<button class="go" data-do="sel-tr" aria-expanded="${!!o}">${V.ic('lang')}<span>${o && !o.w ? 'Masquer' : 'Traduire'}</span></button>` : ''}<button data-do="sel-copy">${V.ic('copy')}<span>Copier</span></button><button data-do="sel-ref">${V.ic('quote')}${duo('Avec référence', 'Référence')}</button><button data-do="sel-mark" aria-pressed="${!!m}">${V.ic('mark')}<span>${m ? 'Retirer' : 'Marquer'}</span></button><button data-do="sel-link">${V.ic('link')}<span>Lien</span></button><button data-do="sel-learn">${V.ic('loop')}${duo('Mémoriser d’ici', 'Mémoriser')}</button><button data-do="sel-x" aria-label="Fermer">${V.ic('x')}</button>`; s.hidden = false;
+  s.innerHTML = `<b>${k.verse ? 'Vers ' + k.n : 'Passage ' + u}</b>${canTr(x.by[RD.id]) ? `<button class="go" data-do="sel-tr" aria-expanded="${!!o}">${V.ic('lang')}<span>${o && !o.w ? 'Masquer' : 'Traduire'}</span></button>` : ''}<button data-do="sel-copy">${V.ic('copy')}<span>Copier</span></button><button data-do="sel-ref">${V.ic('quote')}${duo('Avec référence', 'Référence')}</button><button data-do="sel-mark" aria-pressed="${!!m}">${V.ic('mark')}<span>${m ? 'Retirer' : 'Marquer'}</span></button><button data-do="sel-link">${Tel ? V.ic('part') + '<span>Partager</span>' : V.ic('link') + '<span>Lien</span>'}</button><button data-do="sel-learn">${V.ic('loop')}${duo('Mémoriser d’ici', 'Mémoriser')}</button><button data-do="sel-x" aria-label="Fermer">${V.ic('x')}</button>`; s.hidden = false;
 }
 /* ---------- Mémorisation : blocs et révision espacée ---------- */
 const GAP = [0, 1, 3, 7, 16, 35, 80];
@@ -331,10 +334,33 @@ async function live(id, page) {
     paint(`<div class="lvb" lang="ar" dir="rtl">${L.map(k => `<section><p class="lp">${esc(k.printed_page ? 'ص ' + k.printed_page : '')}</p>${String(k.body || '').replace(/<span[^>]*title[^>]*>([\s\S]*?)<\/span>/g, '\n\u0001$1\n').replace(/<[^>]+>/g, '').split(/[\r\n]+/).filter(s => s.trim()).map(s => s.startsWith('\u0001') ? `<h3>${esc(s.slice(1))}</h3>` : `<p>${esc(s)}</p>`).join('')}</section>`).join('') || '<p>لا نص</p>'}</div><footer>${p > 1 ? `<button class="btn lt" data-p="${Math.max(1, p - 6)}">Pages précédentes</button>` : ''}${j.has_more ? `<button class="btn" data-p="${j.next_start_page_id || p + 6}">Pages suivantes</button>` : ''}</footer>`); $$('[data-p]', d).forEach(k => k.onclick = () => live(id, +k.dataset.p)); $('.lvb', d).scrollTop = 0; }
   catch (er) { paint(`<p>${er?.code === 'server_not_connected' ? 'Le connecteur Shamela n’est pas relié à votre compte Claude.' : 'Shamela n’a pas répondu. Réessayez dans un instant.'}</p><p><button class="btn" id="lr">Réessayer</button> <a class="btn lt" href="${V.shUrl(b)}" target="_blank" rel="noopener">Ouvrir dans Shamela</a></p>`); $('#lr').onclick = () => live(id, page); }
 }
+/* ---------- Application : retour, rappels, liens ---------- */
+// Referme ce qui est ouvert, sinon revient d'une page. Rend « false » quand on est déjà à l'accueil.
+function reculer() {
+  const d = $('dialog[open]'), p = $$('.pop').find(e => !e.hidden), B = document.body.classList;
+  if (d) { d.close(); return true; } if (p) { p.hidden = true; $$('.rb [aria-expanded]').forEach(k => k.setAttribute('aria-expanded', false)); return true; }
+  if (B.contains('toc-on') || B.contains('nav-on')) { B.remove('toc-on', 'nav-on'); return true; } if (B.contains('focus')) { DO.focus(); return true; } if (RD?.sel) { select(0); return true; }
+  if (!cur) return false; if (history.state?.k && pas > 0) { pas--; history.back(); } else go(H(''), true); return true;
+}
+let pas = 0;
+// Un rappel par jour à l'heure choisie, pour les deux semaines à venir, les jours où des blocs sont à revoir
+function rappels() {
+  Tel.rappels(() => {
+    const h = st.pref.rap; if (!h || !x) return []; const [H1, M1] = h.split(':').map(Number), L = [];
+    for (let i = 0; i < 14; i++) { const q = new Date(); q.setDate(q.getDate() + i); q.setHours(H1, M1, 0, 0); if (q <= new Date()) continue; const D = V.due(st, dayKey(q)).filter(k => x.by[k.id]); if (!D.length) continue; const T = [...new Set(D.map(k => k.id))], n = T.length - 1; L.push({ quand: q, texte: `${pl(D.length, 'bloc')} à réviser : ${x.by[T[0]].tr}${n ? ` et ${pl(n, 'autre texte', 'autres textes')}` : ''}` }); }
+    return L;
+  });
+}
+if (Tel) {
+  DO.rappel = async b => { if (st.pref.rap) { delete st.pref.rap; st.pref.rap = ''; } else { if (!await Tel.autoriser()) return note('Autorisez d’abord les notifications d’Āya dans les réglages du téléphone'); st.pref.rap = $('#rap-h')?.value || '18:30'; } save(); render(); $('[data-do=rappel]')?.focus(); note(st.pref.rap ? 'Rappel activé' : 'Rappel désactivé'); };
+  document.addEventListener('change', ev => { if (ev.target.id === 'rap-h' && st.pref.rap && ev.target.value) { st.pref.rap = ev.target.value; save(); note('Heure du rappel modifiée'); } });
+}
 /* ---------- Démarrage ---------- */
 (async () => {
   try { C = await (window.__cat || fetch(DATA + 'catalog.json').then(r => r.json())); } catch { $('#app').insertAdjacentHTML('afterbegin', '<p class="fatal">Le catalogue n’a pas pu être chargé. Vérifiez la connexion, puis rechargez la page.</p>'); return; }
   if (!ART && window.top !== window) document.documentElement.dataset.framed = '';
+  if (Tel) { const s = await Tel.lire(); if (s) { st = merge(st, s); mem.set(st); } }
   setx(); document.body.insertAdjacentHTML('beforeend', '<div id="note-live" role="status" aria-live="polite"></div>'); if (['reload', 'back_forward'].includes(performance.getEntriesByType?.('navigation')[0]?.type)) back = POS[key] || null; nav(true); online();
+  if (Tel) { Tel.brancher({ retour: reculer, aller: p => { closeDlg(); go(H(p)); }, reveil: () => { rappels(); if (['', 'etude', 'revision'].includes(cur)) $('.bas').outerHTML = V.bas(x, cur); } }); requestAnimationFrame(() => requestAnimationFrame(Tel.pret)); rappels(); }
   if (!ART && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(ROOT + 'sw.js', { scope: ROOT }).catch(() => 0);
 })();

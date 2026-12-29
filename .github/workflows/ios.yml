@@ -1,0 +1,60 @@
+name: Application iPhone et iPad
+# À chaque changement : compile l'application et l'essaie sur un iPhone et un iPad simulés.
+# Lancé à la main avec « envoyer » : la signe et l'envoie à App Store Connect.
+on:
+  workflow_dispatch:
+    inputs:
+      envoyer: { description: "Envoyer à App Store Connect (compte Apple Developer nécessaire)", type: boolean, default: false }
+  push: { branches: [main], paths: ['mobile/**', '.github/workflows/ios.yml'] }
+permissions: { contents: write }
+concurrency: { group: ios, cancel-in-progress: true }
+env: { NUMERO: "${{ github.run_number }}" }
+jobs:
+  essayer:
+    if: ${{ !inputs.envoyer }}
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm ci --prefix mobile && node build.mjs app && xcodebuild -version
+      - run: npx cap sync ios
+        working-directory: mobile
+      - name: Compiler pour le simulateur
+        run: set -o pipefail; xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath construit CODE_SIGNING_ALLOWED=NO build | tail -40
+      - name: Compiler pour l'App Store, sans signature
+        run: set -o pipefail; xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath construit-appareil CODE_SIGNING_ALLOWED=NO build | tail -15
+      - run: bash mobile/essais/ios.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: captures-ios, path: captures }
+      - name: Garder les captures dans la branche « essais-ios »
+        if: always()
+        run: bash mobile/essais/garder.sh essais-ios
+        env: { JETON: "${{ github.token }}" }
+  envoyer:
+    if: ${{ inputs.envoyer }}
+    runs-on: macos-26
+    env: { EQUIPE: "${{ secrets.APPLE_EQUIPE }}", CLE_ID: "${{ secrets.APPLE_CLE_ID }}", EMETTEUR: "${{ secrets.APPLE_EMETTEUR_ID }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm ci --prefix mobile && node build.mjs app
+      - run: npx cap sync ios
+        working-directory: mobile
+      - name: Signer et envoyer
+        env: { CLE_P8: "${{ secrets.APPLE_CLE_P8 }}" }
+        run: |
+          set -euo pipefail
+          [ -n "$EQUIPE" ] && [ -n "$CLE_ID" ] && [ -n "$EMETTEUR" ] && [ -n "$CLE_P8" ] || { echo "::error::Il manque un secret Apple. Voir mobile/PUBLIER.md."; exit 1; }
+          K="$RUNNER_TEMP/AuthKey_$CLE_ID.p8"; printf '%s' "$CLE_P8" > "$K"
+          A=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$CLE_ID" -authenticationKeyIssuerID "$EMETTEUR")
+          xcodebuild -project mobile/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath Aya.xcarchive DEVELOPMENT_TEAM="$EQUIPE" CODE_SIGN_IDENTITY="Apple Development" CURRENT_PROJECT_VERSION="$NUMERO" "${A[@]}" archive | tail -20
+          cat > options.plist <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>teamID</key><string>$EQUIPE</string><key>signingStyle</key><string>automatic</string></dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath Aya.xcarchive -exportOptionsPlist options.plist -exportPath envoi "${A[@]}" | tail -20
+          rm -f "$K"

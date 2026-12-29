@@ -1,0 +1,29 @@
+{
+  "appId": "io.github.awb69.aya",
+  "appName": "آية",
+  "webDir": "www",
+  "backgroundColor": "#0b0b0b",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#0b0b0b",
+      "showSpinner": false
+    },
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "DARK"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_rappel",
+      "iconColor": "#E2CDA6"
+    }
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "scheme": "Aya"
+  }
+}

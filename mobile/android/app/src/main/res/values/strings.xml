@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">آية</string>
+    <string name="title_activity_main">آية</string>
+    <string name="package_name">io.github.awb69.aya</string>
+    <string name="custom_url_scheme">io.github.awb69.aya</string>
+</resources>

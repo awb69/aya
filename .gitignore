@@ -1,3 +1,6 @@
 node_modules/
 dist/
 artifact/
+mobile/www/
+*.jks
+*.p8
