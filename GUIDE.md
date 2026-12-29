@@ -11,6 +11,8 @@
 | `src/views.js`, `src/app.js`, `src/style.css`, `src/tokens.json` | Pages, fonctions, mise en forme, couleurs des deux thèmes |
 | `build.mjs` | Fabrique le site dans `dist/` |
 | `.github/workflows/publier.yml` | Publication automatique sur GitHub Pages |
+| `mobile/` | L’application Android et iPhone : [`PUBLIER.md`](mobile/PUBLIER.md) explique la mise en magasin, `magasins/` contient la fiche et les images |
+| `.github/workflows/android.yml`, `ios.yml` | Fabrication et essai automatiques de l’application |
 
 Le site est entièrement statique : pas de serveur, pas de base de données, pas de compte. Il faut Node.js 20 ou plus récent pour le reconstruire, rien pour le consulter.
 
@@ -94,19 +96,21 @@ Ajouter ou retirer un vers décale la position des marque-pages et des blocs dé
 - Chaque trimestre : `npm outdated`. Les seules dépendances sont esbuild et les polices, utilisées à la construction.
 - Le dépôt GitHub sert de sauvegarde : chaque modification y reste retrouvable.
 
+L’application contient une copie complète du site. Après une correction, le site se met à jour en quelques minutes. L’application, elle, demande une nouvelle version dans chaque magasin.
+
 ## 7. Grandir
 
 La structure tient pour plusieurs milliers de fiches : chaque texte est un fichier séparé, chargé seulement à l’ouverture. La recherche dans tous les textes télécharge aujourd’hui environ 11 Mo la première fois. Au-delà de quatre ou cinq cents textes, il faudra un index préparé à l’avance. Vers deux ou trois mille fiches, le catalogue (50 Ko compressés pour 207 fiches) devra être découpé par discipline.
 
 ## 8. Traductions
 
-Le bouton « Traduire » ne s’affiche que pour les 41 textes qui ont des voyelles. Sept textes sont traduits d’avance, dans `data/fr/`. Dans la version Claude, les autres sont traduits par Claude à la demande. Le site publié ailleurs n’a pas accès à Claude : le bouton n’y apparaît que pour les textes traduits d’avance.
+Le bouton « Traduire » ne s’affiche que pour les 41 textes qui ont des voyelles. Sept textes sont traduits d’avance, dans `data/fr/`. Dans la version Claude, les autres sont traduits par Claude à la demande. Le site public et l’application n’ont pas accès à Claude : le bouton n’y apparaît que pour les textes traduits d’avance.
 
 Ces traductions sont faites par une intelligence artificielle. Faites-les relire avant de vous en servir pour enseigner.
 
 ## 9. Droits
 
-- Les textes vocalisés de la collection « Mutūn ṭālib al-ʿilm » suivent l’édition de ʿAbd al-Muḥsin al-Qāsim, dont le site porte la mention « tous droits réservés ». Demandez son accord avant tout usage commercial.
+- Les textes vocalisés de la collection « Mutūn ṭālib al-ʿilm » suivent l’édition de ʿAbd al-Muḥsin al-Qāsim, dont le site porte la mention « tous droits réservés ». Demandez son accord avant tout usage commercial et avant de publier l’application : Apple fait déclarer que vous avez les droits sur les contenus.
 - Le corpus OpenITI est destiné à un usage non commercial, avec mention de la source.
 - As-Saʿdī (m. 1376 H) et al-Ḥakamī (m. 1377 H) sont récents : faites confirmer leur situation par un juriste.
 - Les polices Amiri, Scheherazade New, Noto Naskh Arabic, Reem Kufi, Aref Ruqaa et Ysabeau sont sous licence libre SIL OFL.
