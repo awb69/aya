@@ -1,0 +1,2 @@
+iphone : application toujours ouverte
+ipad : application toujours ouverte
