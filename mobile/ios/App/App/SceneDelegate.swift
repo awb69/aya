@@ -5,6 +5,14 @@ import Capacitor
 class AyaViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         webView?.allowsBackForwardNavigationGestures = true
+        #if DEBUG
+        // Essais automatiques : ouvre directement une page (voir mobile/essais/ios.sh)
+        if let page = ProcessInfo.processInfo.environment["AYA_PAGE"], page != "accueil" {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+                self?.webView?.evaluateJavaScript("location.hash = '#\(page)'")
+            }
+        }
+        #endif
     }
 }
 
