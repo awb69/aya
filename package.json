@@ -1,0 +1,24 @@
+{
+  "name": "aya-mutun",
+  "version": "1.0.0",
+  "description": "Bibliothèque numérique de mutūn islamiques",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "npx http-server dist -p 8080"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/ysabeau": "^6.0.1",
+    "@fontsource/amiri": "^6.0.0",
+    "@fontsource/aref-ruqaa": "^6.0.0",
+    "@fontsource/noto-naskh-arabic": "^6.0.0",
+    "@fontsource/reem-kufi": "^6.0.1",
+    "@fontsource/scheherazade-new": "^6.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true,
+  "type": "module"
+}

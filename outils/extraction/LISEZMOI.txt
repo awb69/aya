@@ -1,0 +1,5 @@
+Scripts qui ont servi à préparer les données le 28 décembre 2026, conservés pour la traçabilité.
+Ils ne sont pas nécessaires pour construire ou entretenir le site : les données finales sont dans data/.
+c1, c2 et c3 contiennent les fiches rédigées, authors.txt les auteurs.
+Troisième lot : extraits.py assemble les poèmes relevés dans un commentaire (Sullam, Murshid, Jawhar, Mawrid) et les textes courts lus dans Shamela.
+specN.py décrit le deuxième lot, issu d’OpenITI.

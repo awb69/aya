@@ -1,0 +1,191 @@
+1|La parole (kalām) est l’énoncé composé, qui a un sens complet, selon l’usage établi de la langue.
+2|Elle a trois parties : le nom, le verbe, et la particule qui porte un sens.
+3|Le nom se reconnaît au cas indirect (khafḍ), au tanwīn,
+4|à l’article « al- » qui s’y ajoute,
+5|aux particules du cas indirect : min (de), ilā (vers), ʿan (au sujet de), ʿalā (sur), fī (dans), rubba (combien), le bāʾ (par), le kāf (comme) et le lām (pour),
+6|et aux particules du serment : le wāw, le bāʾ et le tāʾ.
+7|Le verbe se reconnaît à qad, au sīn, à sawfa et au tāʾ du féminin sans voyelle.
+8|La particule est ce qui n’accepte ni les signes du nom ni ceux du verbe.
+9|L’iʿrāb (flexion) est le changement de la fin des mots, selon les régisseurs qui les précèdent ; ce changement s’entend ou se suppose.
+10|Il a quatre formes : rafʿ, naṣb, khafḍ et jazm.
+11|Les noms prennent le rafʿ, le naṣb et le khafḍ, jamais le jazm.
+12|Les verbes prennent le rafʿ, le naṣb et le jazm, jamais le khafḍ.
+13|Le rafʿ a quatre signes : la ḍamma, le wāw, l’alif et le nūn.
+14|La ḍamma est le signe du rafʿ dans quatre cas : le nom singulier, le pluriel brisé, le pluriel féminin régulier, et le verbe au présent (muḍāriʿ) auquel rien n’est attaché à la fin.
+15|Le wāw est le signe du rafʿ dans deux cas : le pluriel masculin régulier et les cinq noms, qui sont : abūka (ton père), akhūka (ton frère), ḥamūka (ton beau-père), fūka (ta bouche) et dhū māl (qui a de l’argent).
+16|L’alif est le signe du rafʿ dans le duel des noms seulement.
+17|Le nūn est le signe du rafʿ dans le verbe au présent auquel s’attache un pronom du duel, un pronom du pluriel, ou le pronom de la femme à qui l’on parle.
+18|Le naṣb a cinq signes : la fatḥa, l’alif, la kasra, le yāʾ et la suppression du nūn.
+19|La fatḥa est le signe du naṣb dans trois cas : le nom singulier, le pluriel brisé, et le verbe au présent précédé d’une particule de naṣb et sans rien d’attaché à la fin.
+20|L’alif est le signe du naṣb dans les cinq noms, comme : raʾaytu abāka wa-akhāka (j’ai vu ton père et ton frère).
+21|La kasra est le signe du naṣb dans le pluriel féminin régulier.
+22|Le yāʾ est le signe du naṣb dans le duel et dans le pluriel [masculin régulier].
+23|La suppression du nūn est le signe du naṣb dans les cinq verbes, dont le rafʿ se marque par le maintien du nūn.
+24|Le khafḍ a trois signes : la kasra, le yāʾ et la fatḥa.
+25|La kasra est le signe du khafḍ dans trois cas : le nom singulier qui prend toutes les flexions, le pluriel brisé qui prend toutes les flexions, et le pluriel féminin régulier.
+26|Le yāʾ est le signe du khafḍ dans trois cas : les cinq noms, le duel et le pluriel [masculin régulier].
+27|La fatḥa est le signe du khafḍ dans le nom qui ne prend pas toutes les flexions (mamnūʿ min aṣ-ṣarf).
+28|Le jazm a deux signes : le sukūn et la suppression.
+29|Le sukūn est le signe du jazm dans le verbe au présent dont la dernière lettre est saine.
+30|La suppression est le signe du jazm dans le verbe au présent dont la dernière lettre est faible, et dans les verbes dont le rafʿ se marque par le maintien du nūn.
+31|Section.
+32|Les mots fléchis sont de deux sortes : ceux qui se fléchissent par des voyelles et ceux qui se fléchissent par des lettres.
+33|Ceux qui se fléchissent par des voyelles sont quatre : le nom singulier, le pluriel brisé, le pluriel féminin régulier, et le verbe au présent auquel rien n’est attaché à la fin.
+34|Tous prennent la ḍamma au rafʿ, la fatḥa au naṣb, la kasra au khafḍ et le sukūn au jazm.
+35|Trois cas font exception : le pluriel féminin régulier prend la kasra au naṣb ; le nom qui ne prend pas toutes les flexions prend la fatḥa au khafḍ ; le verbe au présent à finale faible perd sa dernière lettre au jazm.
+36|Ceux qui se fléchissent par des lettres sont quatre : le duel, le pluriel masculin régulier, les cinq noms et les cinq verbes, qui sont : yafʿalāni, tafʿalāni, yafʿalūna, tafʿalūna et tafʿalīna.
+37|Le duel prend l’alif au rafʿ, le yāʾ au naṣb et au khafḍ.
+38|Le pluriel masculin régulier prend le wāw au rafʿ, le yāʾ au naṣb et au khafḍ.
+39|Les cinq noms prennent le wāw au rafʿ, l’alif au naṣb et le yāʾ au khafḍ.
+40|Les cinq verbes prennent le nūn au rafʿ, et le perdent au naṣb et au jazm.
+41|Les verbes sont trois : le passé (māḍī), le présent (muḍāriʿ) et l’impératif (amr), comme : ḍaraba (il a frappé), yaḍribu (il frappe), iḍrib (frappe).
+42|Le passé se termine toujours par une fatḥa.
+43|L’impératif est toujours au jazm.
+44|Le présent commence par l’une des quatre lettres ajoutées, réunies dans le mot « anaytu ». Il est toujours au rafʿ, sauf si une particule de naṣb ou de jazm le précède.
+45|Les particules du naṣb sont dix :
+46|an (que), lan (ne… pas, au futur), idhan (alors),
+47|kay (afin que), le lām de but, le lām de dénégation, ḥattā (jusqu’à ce que),
+48|et la réponse introduite par le fāʾ, le wāw, ou par aw (à moins que).
+49|Les mots du jazm sont dix-huit :
+50|lam (ne… pas, au passé), lammā (pas encore), a-lam et a-lammā (n’a-t-il pas… ?),
+51|le lām de l’ordre et de l’invocation, et le « lā » de l’interdiction et de l’invocation,
+52|in (si), mā (ce que), man (qui), mahmā (quoi que), idhmā (si),
+53|ayy (quel que), matā (quand), ayyāna (quand), ayna (où), annā (d’où que),
+54|ḥaythumā (où que), kayfamā (de quelque façon que), et « idhā » (quand), en poésie seulement.
+55|Les noms au rafʿ (marfūʿāt) sont sept :
+56|le sujet du verbe (fāʿil), et le complément dont l’auteur n’est pas nommé (sujet du passif),
+57|le terme initial (mubtadaʾ) et son prédicat (khabar),
+58|le nom de « kāna » et de ses sœurs, et le prédicat de « inna » et de ses sœurs,
+59|et ce qui suit un mot au rafʿ. Ce sont quatre choses : l’épithète (naʿt), la coordination (ʿaṭf), le renforcement (tawkīd) et le substitut (badal).
+60|Le fāʿil (sujet) est le nom au rafʿ dont le verbe est mentionné avant lui.
+61|Il est de deux sortes : nom apparent ou pronom.
+62|Le nom apparent, comme : qāma Zayd (Zayd s’est levé), yaqūmu Zayd (Zayd se lève) ;
+63|qāma z-Zaydāni, yaqūmu z-Zaydāni (les deux Zayd se sont levés, se lèvent) ;
+64|qāma z-Zaydūna, yaqūmu z-Zaydūna (les Zayd se sont levés, se lèvent) ;
+65|qāma r-rijāl, yaqūmu r-rijāl (les hommes se sont levés, se lèvent) ;
+66|qāmat Hind, taqūmu Hind (Hind s’est levée, se lève) ;
+67|qāmat al-Hindāni, taqūmu l-Hindāni (les deux Hind se sont levées, se lèvent) ;
+68|qāmat al-Hindāt, taqūmu l-Hindāt (les Hind se sont levées, se lèvent) ;
+69|qāmat al-hunūd, yaqūmu l-hunūd (les Hind, au pluriel brisé, se sont levées, se lèvent) ;
+70|qāma akhūka, yaqūmu akhūka (ton frère s’est levé, se lève) ;
+71|qāma ghulāmī, yaqūmu ghulāmī (mon garçon s’est levé, se lève).
+72|Les pronoms sont douze, comme : ḍarabtu (j’ai frappé), ḍarabnā (nous avons frappé),
+73|ḍarabta (tu as frappé), ḍarabti (tu as frappé, à une femme), ḍarabtumā (vous deux avez frappé), ḍarabtum (vous avez frappé), ḍarabtunna (vous avez frappé, à des femmes),
+74|ḍaraba (il a frappé), ḍarabat (elle a frappé), ḍarabā (eux deux ont frappé), ḍarabū (ils ont frappé), ḍarabna (elles ont frappé).
+75|C’est le nom au rafʿ avec lequel l’auteur de l’acte n’est pas mentionné.
+76|Si le verbe est au passé, sa première lettre prend une ḍamma et l’avant-dernière une kasra.
+77|S’il est au présent, sa première lettre prend une ḍamma et l’avant-dernière une fatḥa.
+78|Il est de deux sortes : nom apparent ou pronom.
+79|Le nom apparent, comme : ḍuriba Zayd (Zayd a été frappé), yuḍrabu Zayd (Zayd est frappé), ukrima ʿAmr (ʿAmr a été honoré), yukramu ʿAmr (ʿAmr est honoré).
+80|Les pronoms sont douze, comme : ḍuribtu (j’ai été frappé), ḍuribnā (nous avons été frappés),
+81|ḍuribta (tu as été frappé), ḍuribti (tu as été frappée), ḍuribtumā (vous deux avez été frappés), ḍuribtum (vous avez été frappés), ḍuribtunna (vous avez été frappées),
+82|ḍuriba (il a été frappé), ḍuribat (elle a été frappée), ḍuribā (eux deux ont été frappés), ḍuribū (ils ont été frappés), ḍuribna (elles ont été frappées).
+83|Le mubtadaʾ (terme initial) est le nom au rafʿ qu’aucun régisseur prononcé ne précède.
+84|Le khabar (prédicat) est le nom au rafʿ que l’on rapporte au mubtadaʾ,
+85|comme : Zaydun qāʾim (Zayd est debout), az-Zaydāni qāʾimāni (les deux Zayd sont debout), az-Zaydūna qāʾimūna (les Zayd sont debout).
+86|Le mubtadaʾ est de deux sortes : nom apparent ou pronom.
+87|Le nom apparent, on l’a déjà vu.
+88|Les pronoms sont douze : anā (moi), naḥnu (nous),
+89|anta (toi), anti (toi, à une femme), antumā (vous deux), antum (vous), antunna (vous, à des femmes),
+90|huwa (lui), hiya (elle), humā (eux deux), hum (eux), hunna (elles),
+91|comme : anā qāʾim (je suis debout), naḥnu qāʾimūna (nous sommes debout), et ce qui y ressemble.
+92|Le khabar est de deux sortes : simple ou non simple.
+93|Le simple, comme : Zaydun qāʾim (Zayd est debout).
+94|Le non simple est de quatre sortes : la préposition et son nom, le complément de lieu ou de temps, le verbe avec son sujet, et le mubtadaʾ avec son khabar,
+95|comme : Zaydun fī d-dār (Zayd est dans la maison), Zaydun ʿindaka (Zayd est chez toi), Zaydun qāma abūhu (Zayd, son père s’est levé), Zaydun jāriyatuhu dhāhiba (Zayd, sa servante s’en va).
+96|Ils sont trois : kāna et ses sœurs, inna et ses sœurs, ẓanantu et ses sœurs.
+97|Kāna et ses sœurs mettent le nom au rafʿ et le prédicat au naṣb.
+98|Ce sont : kāna (être), amsā (être le soir), aṣbaḥa (être le matin), aḍḥā (être en matinée), ẓalla (être le jour, rester), bāta (être la nuit), ṣāra (devenir), laysa (ne pas être), mā zāla, mā infakka, mā fatiʾa et mā bariḥa (ne pas cesser d’être), mā dāma (tant que), et leurs formes conjuguées, comme : kāna, yakūnu, kun ; aṣbaḥa, yuṣbiḥu, aṣbiḥ.
+99|On dit : kāna Zaydun qāʾiman (Zayd était debout), laysa ʿAmrun shākhiṣan (ʿAmr n’est pas en vue), et ce qui y ressemble.
+100|Inna et ses sœurs mettent le nom au naṣb et le prédicat au rafʿ.
+101|Ce sont : inna, anna, lākinna, ka-anna, layta et laʿalla.
+102|On dit : inna Zaydan qāʾim (certes, Zayd est debout), layta ʿAmran shākhiṣ (si seulement ʿAmr était en vue).
+103|Inna et anna servent à confirmer, lākinna (mais) à rectifier, ka-anna (comme si) à comparer, layta (si seulement) à souhaiter, laʿalla (peut-être) à espérer ou à s’attendre à quelque chose.
+104|Ẓanantu et ses sœurs mettent au naṣb le mubtadaʾ et le khabar, qui deviennent leurs deux compléments.
+105|Ce sont : ẓanantu (j’ai pensé), ḥasibtu (j’ai estimé), khiltu (je me suis imaginé), zaʿamtu (j’ai prétendu), raʾaytu (j’ai vu, jugé), ʿalimtu (j’ai su), wajadtu (j’ai trouvé), ittakhadhtu (j’ai pris pour), jaʿaltu (j’ai fait de) et samiʿtu (j’ai entendu).
+106|On dit : ẓanantu Zaydan munṭaliqan (j’ai pensé que Zayd partait), khiltu ʿAmran shākhiṣan (je me suis imaginé que ʿAmr était en vue), et ce qui y ressemble.
+107|Le naʿt (épithète) suit le nom qu’il qualifie au rafʿ, au naṣb, au khafḍ, et selon qu’il est défini ou indéfini.
+108|On dit : qāma Zaydun al-ʿāqil (Zayd le sensé s’est levé), raʾaytu Zaydan al-ʿāqil (j’ai vu Zayd le sensé), marartu bi-Zaydin al-ʿāqil (je suis passé près de Zayd le sensé).
+109|Le défini (maʿrifa) est de cinq sortes :
+110|le pronom, comme : anā (moi), anta (toi) ;
+111|le nom propre, comme : Zayd, Makka (La Mecque) ;
+112|le nom imprécis [démonstratif], comme : hādhā (celui-ci), hādhihi (celle-ci), hāʾulāʾ (ceux-ci) ;
+113|le nom qui porte l’article « al- », comme : ar-rajul (l’homme), al-ghulām (le garçon) ;
+114|et ce qui est annexé à l’un de ces quatre.
+115|L’indéfini (nakira) est tout nom commun à son espèce, qui ne désigne pas l’un plutôt que l’autre.
+116|Pour le reconnaître : c’est tout nom qui peut recevoir l’article « al- », comme : ar-rajul (l’homme), al-faras (le cheval).
+117|Les particules de coordination sont dix : wa (et), fa (et aussitôt), thumma (puis), aw (ou), am (ou bien), immā (soit), bal (plutôt), lā (et non), lākin (mais) et ḥattā (jusqu’à), dans certains cas.
+118|Si tu coordonnes avec elles à un mot au rafʿ, tu mets le rafʿ ; à un mot au naṣb, le naṣb ; à un mot au khafḍ, le khafḍ ; à un mot au jazm, le jazm.
+119|On dit : qāma Zaydun wa-ʿAmr (Zayd et ʿAmr se sont levés), raʾaytu Zaydan wa-ʿAmran (j’ai vu Zayd et ʿAmr), marartu bi-Zaydin wa-ʿAmr (je suis passé près de Zayd et de ʿAmr), Zaydun lam yaqum wa-lam yaqʿud (Zayd ne s’est ni levé ni assis).
+120|Le tawkīd (renforcement) suit le mot renforcé au rafʿ, au naṣb, au khafḍ, et dans sa définition.
+121|Il se fait avec des mots connus : nafs (même), ʿayn (même), kull (tout), ajmaʿ (tout entier) et ceux qui suivent ajmaʿ : aktaʿ, abtaʿ et abṣaʿ.
+122|On dit : qāma Zaydun nafsuhu (Zayd lui-même s’est levé), raʾaytu l-qawma kullahum (j’ai vu tous les gens), marartu bi-l-qawmi ajmaʿīn (je suis passé près des gens au complet).
+123|Quand un nom est le substitut (badal) d’un nom, ou un verbe celui d’un verbe, il le suit dans toute sa flexion.
+124|Il est de quatre sortes : une chose pour la même chose, la partie pour le tout, le substitut d’inclusion, et le substitut d’erreur.
+125|On dit : qāma Zaydun akhūka (Zayd, ton frère, s’est levé), akaltu r-raghīfa thuluthahu (j’ai mangé le pain, son tiers), nafaʿanī Zaydun ʿilmuhu (Zayd m’a été utile, sa science), raʾaytu Zaydan al-faras (j’ai vu Zayd… le cheval) : tu voulais dire « le cheval », tu t’es trompé, et tu as mis Zayd à sa place.
+126|Les noms au naṣb (manṣūbāt) sont quatorze :
+127|le complément d’objet (mafʿūl bihi) et le maṣdar,
+128|le complément de temps et le complément de lieu,
+129|l’état (ḥāl), le spécificatif (tamyīz) et l’excepté (mustathnā),
+130|le nom de « lā » et l’interpellé (munādā),
+131|le complément de cause et le complément d’accompagnement,
+132|le prédicat de « kāna » et de ses sœurs, et le nom de « inna » et de ses sœurs,
+133|et ce qui suit un mot au naṣb. Ce sont quatre choses : l’épithète, la coordination, le renforcement et le substitut.
+134|C’est le nom au naṣb sur lequel porte l’acte,
+135|comme : ḍarabtu Zaydan (j’ai frappé Zayd), rakibtu l-faras (j’ai monté le cheval).
+136|Il est de deux sortes : nom apparent ou pronom.
+137|Le nom apparent, on l’a déjà vu.
+138|Le pronom est de deux sortes : attaché ou détaché.
+139|Les pronoms attachés sont douze, comme : ḍarabanī (il m’a frappé), ḍarabanā (il nous a frappés),
+140|ḍarabaka (il t’a frappé), ḍarabaki (il t’a frappée), ḍarabakumā (il vous a frappés, vous deux), ḍarabakum (il vous a frappés), ḍarabakunna (il vous a frappées),
+141|ḍarabahu (il l’a frappé), ḍarabahā (il l’a frappée), ḍarabahumā (il les a frappés, eux deux), ḍarabahum (il les a frappés), ḍarabahunna (il les a frappées).
+142|Les pronoms détachés sont douze : iyyāya (moi), iyyānā (nous),
+143|iyyāka (toi), iyyāki (toi, à une femme), iyyākumā (vous deux), iyyākum (vous), iyyākunna (vous, à des femmes),
+144|iyyāhu (lui), iyyāhā (elle), iyyāhumā (eux deux), iyyāhum (eux), iyyāhunna (elles).
+145|Le maṣdar est le nom au naṣb qui vient en troisième dans la conjugaison du verbe,
+146|comme : ḍaraba, yaḍribu, ḍarban (il a frappé, il frappe, un coup).
+147|Il est de deux sortes : par la forme ou par le sens.
+148|S’il a la même forme que son verbe, il l’est par la forme, comme : qataltuhu qatlan (je l’ai tué pour de bon).
+149|S’il a le sens de son verbe sans en avoir la forme, il l’est par le sens, comme : jalastu quʿūdan (je me suis assis), qumtu wuqūfan (je me suis levé, debout).
+150|Le complément de temps est le nom de temps au naṣb où l’on sous-entend « dans » (fī),
+151|comme : al-yawma (aujourd’hui), al-laylata (cette nuit), ghudwatan (tôt le matin), bukratan (de bonne heure), saḥaran (avant l’aube), ghadan (demain), ʿatamatan (à la nuit tombée), ṣabāḥan (le matin), masāʾan (le soir), abadan (à jamais), amadan (pour un temps), ḥīnan (un moment), et ce qui y ressemble.
+152|Le complément de lieu est le nom de lieu au naṣb où l’on sous-entend « dans » (fī),
+153|comme : amāma (devant), khalfa (derrière), quddāma (en avant), warāʾa (en arrière), fawqa (au-dessus), taḥta (sous), ʿinda (chez), maʿa (avec), izāʾa (en face), ḥidhāʾa (à côté), tilqāʾa (vis-à-vis), hunā (ici), thamma (là-bas), et ce qui y ressemble.
+154|Le ḥāl (état) est le nom au naṣb qui précise une manière d’être restée imprécise,
+155|comme : jāʾa Zaydun rākiban (Zayd est venu à cheval), rakibtu l-farasa musrajan (j’ai monté le cheval sellé), laqītu ʿAbda Llāhi rākiban (j’ai rencontré ʿAbd Allāh à cheval).
+156|Le ḥāl est toujours indéfini, il ne vient qu’après une phrase complète, et le nom auquel il se rapporte est toujours défini.
+157|Le tamyīz (spécificatif) est le nom au naṣb qui précise une chose restée imprécise,
+158|comme : taṣabbaba Zaydun ʿaraqan (Zayd ruisselle de sueur), tafaqqaʾa Bakrun shaḥman (Bakr éclate de graisse), ṭāba Muḥammadun nafsan (Muḥammad a l’âme sereine), ishtaraytu ʿishrīna ghulāman (j’ai acheté vingt garçons esclaves), malaktu tisʿīna naʿjatan (j’ai possédé quatre-vingt-dix brebis), Zaydun akramu minka aban wa-ajmalu minka wajhan (Zayd a un père plus noble que le tien et un visage plus beau que le tien).
+159|Il est toujours indéfini et ne vient qu’après une phrase complète.
+160|Les mots de l’exception sont huit : illā (sauf), ghayr, siwā, suwā, sawāʾ (autre que), khalā, ʿadā et ḥāshā (excepté).
+161|L’excepté après « illā » est au naṣb si la phrase est complète et affirmative,
+162|comme : qāma l-qawmu illā Zaydan (les gens se sont levés, sauf Zayd), kharaja n-nāsu illā ʿAmran (les gens sont sortis, sauf ʿAmr).
+163|Si la phrase est négative et complète, on peut en faire un substitut (badal) ou le mettre au naṣb comme excepté,
+164|comme : mā qāma l-qawmu illā Zaydun, ou illā Zaydan (les gens ne se sont pas levés, sauf Zayd).
+165|Si la phrase est incomplète, il dépend des régisseurs,
+166|comme : mā qāma illā Zaydun (seul Zayd s’est levé), mā ḍarabtu illā Zaydan (je n’ai frappé que Zayd), mā marartu illā bi-Zaydin (je ne suis passé que près de Zayd).
+167|L’excepté après ghayr, siwā, suwā et sawāʾ est toujours au cas indirect.
+168|L’excepté après khalā, ʿadā et ḥāshā peut être au naṣb ou au cas indirect,
+169|comme : qāma l-qawmu khalā Zaydan, ou Zaydin ; ʿadā ʿAmran, ou ʿAmrin ; ḥāshā Bakran, ou Bakrin (les gens se sont levés, excepté Zayd, ʿAmr, Bakr).
+170|Sache que « lā » met les noms indéfinis au naṣb, sans tanwīn, si elle est placée juste avant et n’est pas répétée,
+171|comme : lā rajula fī d-dār (il n’y a aucun homme dans la maison).
+172|Si elle n’est pas placée juste avant, le rafʿ est obligatoire et « lā » doit être répétée,
+173|comme : lā fī d-dāri rajulun wa-lā mraʾa (il n’y a dans la maison ni homme ni femme).
+174|Si « lā » est répétée, on peut lui donner son effet ou non : tu peux dire « lā rajula fī d-dāri wa-lā mraʾata », ou bien « lā rajulun fī d-dāri wa-lā mraʾatun » (il n’y a ni homme ni femme dans la maison).
+175|L’interpellé (munādā) est de cinq sortes : le nom propre simple, l’indéfini visé, l’indéfini non visé, le nom annexé, et ce qui ressemble au nom annexé.
+176|Le nom propre simple et l’indéfini visé restent fixés sur la ḍamma, sans tanwīn,
+177|comme : yā Zaydu (ô Zayd), yā rajulu (ô homme).
+178|Les trois autres sont toujours au naṣb,
+179|comme : yā rajulan (ô un homme), yā ʿAbda Llāh (ô ʿAbd Allāh), yā ṭāliʿan jabalan (ô toi qui gravis une montagne).
+180|C’est le nom au naṣb que l’on mentionne pour expliquer la cause de l’acte,
+181|comme : qāma Zaydun ijlālan li-ʿAmr (Zayd s’est levé par respect pour ʿAmr), qaṣadtuka btighāʾa maʿrūfika (je suis venu à toi en quête de ta bonté).
+182|C’est le nom au naṣb que l’on mentionne pour indiquer avec qui l’acte s’est fait,
+183|comme : jāʾa l-amīru wa-l-jaysha (l’émir est venu avec l’armée), istawā l-māʾu wa-l-khashaba (l’eau a atteint le niveau du bois).
+184|Quant au prédicat de « kāna » et de ses sœurs, et au nom de « inna » et de ses sœurs, on les a vus avec les noms au rafʿ.
+185|De même pour ce qui suit un autre mot : on l’a vu au même endroit.
+186|Les noms au khafḍ sont de trois sortes : par une particule, par annexion, et par suite d’un autre nom au khafḍ.
+187|Par une particule : c’est le nom mis au khafḍ par min, ilā, ʿan, ʿalā, fī, rubba, le bāʾ, le kāf et le lām, par les particules du serment (wāw, bāʾ et tāʾ), par le wāw de rubba, et par mudh et mundhu (depuis).
+188|Par annexion, comme : ghulāmu Zayd (le garçon de Zayd). Elle est de deux sortes : celle où l’on sous-entend « à » (li) et celle où l’on sous-entend « de » (min).
+189|Avec « à » sous-entendu, comme : ghulāmu Zayd (le garçon de Zayd).
+190|Avec « de » sous-entendu, comme : thawbu khazz (un vêtement de soie), bābu sāj (une porte de teck), khātamu ḥadīd (une bague de fer).
+191|Et Allāh sait mieux.

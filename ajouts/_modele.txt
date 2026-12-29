@@ -1,0 +1,25 @@
+# Modèle à copier : enregistrez votre fichier sous ajouts/mon-texte.txt (sans tiret bas au début).
+# Les lignes qui commencent par # avant la séparation === sont ignorées.
+id: mon-texte
+ar: عنوان المتن
+fr: Titre en français
+tr: Titre translittéré
+auteur: ibn-malik
+discipline: nahw
+forme: nazm
+niveau: 1
+ecole:
+shamela:
+ajout: 2027-01-15
+presentation: Deux ou trois phrases en français.
+source: Édition suivie, éditeur, année, pages.
+# Pour un auteur nouveau, laissez « auteur » vide et remplissez :
+# auteur_ar: الاسم
+# auteur_fr: Nom translittéré
+# auteur_h: 911
+# auteur_note: Une phrase de présentation.
+===
+# عنوان الباب الأول
+الشطر الأول من البيت ... الشطر الثاني من البيت
+## عنوان فصل داخل الباب
+وهذه فقرة من النثر تكتب في سطر واحد.
