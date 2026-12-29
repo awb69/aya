@@ -1,0 +1,26 @@
+ 14:12:35 up 0 min,  0 users,  load average: 22.11, 5.20, 1.72
+Réglages d'Android :
+TotalTime: 3047
+WaitTime: 3053
+Premier lancement :
+TotalTime: 4621
+WaitTime: 4633
+ 14:12:45 up 1 min,  0 users,  load average: 27.79, 6.96, 2.33
+Départ à froid 1 :
+TotalTime: 1389
+WaitTime: 1398
+Départ à froid 2 :
+TotalTime: 1159
+WaitTime: 1162
+Départ à froid 3 :
+TotalTime: 1253
+WaitTime: 1260
+Départ à froid 4 :
+TotalTime: 1189
+WaitTime: 1192
+Départ à froid 5 :
+TotalTime: 1081
+WaitTime: 1083
+Départ à froid 6 :
+TotalTime: 1281
+WaitTime: 1293
